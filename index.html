@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Calm Sky: Planet Movement Visualiser</title>
+<meta name="claude:search" content="A gentle, low-stimulation astrology planet tracker. Shows the Sun, Moon and planets moving round a zodiac wheel, with a switch between tropical and sidereal zodiacs, retrograde dates for each year, live position data, per-planet toggles, and optional gentle sound, vibration and spoken retrograde alerts. Similar to an ephemeris or planetarium wheel.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A calm, low-stimulation planetary ephemeris. Watch the Sun, Moon and planets move round the zodiac wheel, switch between tropical and sidereal, see retrograde dates, and use optional sound, voice and haptic cues.">
+<meta name="keywords" content="planetary ephemeris, planet tracker, retrograde calendar, tropical zodiac, sidereal zodiac, astrology visualiser, accessible, autism friendly">
+<meta name="author" content="artechfuz3d">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12171d" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://artechfuz3d.github.io/planetary-ephemeris/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%AA%90%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Calm Sky">
+<meta property="og:title" content="Calm Sky: Planet Movement Visualiser">
+<meta property="og:description" content="Watch the planets move round the zodiac. Tropical and sidereal, retrograde dates, per-planet toggles, optional sound and voice alerts.">
+<meta property="og:url" content="https://artechfuz3d.github.io/planetary-ephemeris/">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calm Sky: Planet Movement Visualiser">
+<meta name="twitter:description" content="A calm planetary ephemeris with retrograde dates and tropical or sidereal views.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calm Sky","alternateName":"Planetary Ephemeris","url":"https://artechfuz3d.github.io/planetary-ephemeris/","description":"A calm, low-stimulation planetary ephemeris visualiser with tropical and sidereal zodiacs and retrograde dates.","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--bg:#eef1f4;--surf:#fff;--text:#1f252c;--mute:#566069;--line:#cfd6dd;--acc:#3d6a9e;--accbg:#e3edf8;--retro:#fbe9d6;--retrot:#7a3d06;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171d;--surf:#1a2129;--text:#e5e9ed;--mute:#9aa5b0;--line:#2b343e;--acc:#86b0e0;--accbg:#223347;--retro:#3d2c1a;--retrot:#f0c28f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12171d;--surf:#1a2129;--text:#e5e9ed;--mute:#9aa5b0;--line:#2b343e;--acc:#86b0e0;--accbg:#223347;--retro:#3d2c1a;--retrot:#f0c28f;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+header,main{max-width:1180px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.1rem;margin:0 0 8px}
+p.sub{margin:0;color:var(--mute);max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--surf);border:2px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button,select,input[type=date]{font:inherit;color:var(--text);background:var(--surf);border:2px solid var(--line);border-radius:8px;min-height:44px;padding:4px 12px;cursor:pointer}
+button:hover,select:hover{border-color:var(--acc)}
+button:focus-visible,select:focus-visible,input:focus-visible+span,input[type=date]:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:8px;overflow:hidden}
+.seg label{cursor:pointer}.seg input{position:absolute;opacity:0}
+.seg span{display:block;padding:10px 16px;min-height:44px}
+.seg input:checked+span{background:var(--acc);color:var(--bg);font-weight:700}
+button[aria-pressed=true]{background:var(--accbg);border-color:var(--acc);font-weight:700}
+input[type=range]{min-height:44px;accent-color:var(--acc);width:110px}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+@media (max-width:860px){.layout{grid-template-columns:1fr}}
+.card{background:var(--surf);border:2px solid var(--line);border-radius:12px;padding:12px}
+.wheelwrap{position:sticky;top:8px}
+@media (max-width:860px){.wheelwrap{position:static}}
+svg{width:100%;height:auto;display:block;max-height:80vh}
+.now{font-weight:700;margin:0 0 4px}.sum{margin:0 0 8px;color:var(--mute)}
+.mode-note{color:var(--mute);font-size:.9rem;margin:6px 0 0}
+.plist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.pl{border:2px solid var(--line);border-radius:10px;padding:8px 10px;border-left-width:8px}
+.pl.off{opacity:.55}
+.l1{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
+.badge{font-size:.85rem;padding:2px 10px;border-radius:99px;border:2px solid var(--line);color:var(--mute);font-weight:400}
+.badge.r{background:var(--retro);color:var(--retrot);border-color:var(--retrot);font-weight:700}
+.pos{font-size:1.05rem;margin:2px 0}.meta{color:var(--mute);font-size:.9rem}
+.chips{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.chip{cursor:pointer}.chip input{position:absolute;opacity:0}
+.chip span{display:inline-block;min-height:36px;padding:5px 12px;border:2px solid var(--line);border-radius:8px;color:var(--mute)}
+.chip input:checked+span{background:var(--accbg);border-color:var(--acc);color:var(--text);font-weight:700}
+.chip input:checked+span::before{content:"\2713  "}
+.cal{display:grid;gap:10px}
+.cr{display:grid;grid-template-columns:120px 1fr;gap:4px 12px;align-items:center}
+.cr .dates{grid-column:2;color:var(--mute);font-size:.92rem}
+.track{position:relative;height:18px;background:var(--bg);border:2px solid var(--line);border-radius:6px}
+.bar2{position:absolute;top:0;bottom:0;border-radius:3px;opacity:.9}
+.nowline{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--text);border-radius:2px}
+.months{display:grid;grid-template-columns:120px 1fr;gap:12px;color:var(--mute);font-size:.8rem}
+.months div:last-child{display:flex;justify-content:space-between}
+details{margin-top:12px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.foot{color:var(--mute);font-size:.88rem;margin:16px 0 0}
+</style>
+</head>
+<body>
+<header>
+<h1>Calm Sky</h1>
+<p class="sub">Watch the planets travel round the zodiac. Nothing moves unless you press Play. Every colour also has a written label.</p>
+<div class="bar" role="group" aria-label="Controls">
+<div class="grp" role="radiogroup" aria-label="Zodiac system"><div class="seg">
+<label><input type="radio" name="mode" value="trop" checked><span>Tropical</span></label>
+<label><input type="radio" name="mode" value="sid"><span>Sidereal</span></label></div></div>
+<div class="grp"><button id="m1" aria-label="Back one month">&minus; month</button><button id="d1" aria-label="Back one day">&minus; day</button>
+<input type="date" id="date" min="1900-01-01" max="2100-12-31" aria-label="Date">
+<button id="d2" aria-label="Forward one day">+ day</button><button id="m2" aria-label="Forward one month">+ month</button><button id="today">Today</button></div>
+<div class="grp"><button id="play" aria-pressed="false">Play</button>
+<select id="speed" aria-label="Playback speed"><option value="1">Slow: 1 day per second</option><option value="7" selected>Medium: 1 week per second</option><option value="30">Fast: 1 month per second</option></select>
+<select id="trail" aria-label="Trail length"><option value="30">Trail: 30 days</option><option value="90" selected>Trail: 90 days</option><option value="180">Trail: 180 days</option><option value="365">Trail: 1 year</option></select></div>
+<div class="grp" role="group" aria-label="Sound and haptics"><button id="snd" aria-pressed="false">Sound: off</button><button id="voice" aria-pressed="false">Voice: off</button><button id="vib" aria-pressed="false">Haptics: off</button><label class="grp">Volume <input type="range" id="vol" min="0" max="1" step=".05" value=".5"></label></div>
+<button id="theme" aria-label="Switch light or dark">Light / dark</button>
+</div>
+</header>
+<main>
+<div class="layout">
+<section class="card wheelwrap" aria-label="Zodiac wheel">
+<p class="now" id="nowdate"></p><p class="sum" id="retsum"></p>
+<svg id="wheel" viewBox="0 0 620 620" role="img" aria-label="Zodiac wheel showing planet positions"></svg>
+<p class="mode-note" id="modenote"></p>
+</section>
+<section class="card" aria-label="Planets">
+<h2>Planets</h2>
+<div class="grp" style="margin-bottom:8px"><button id="allon">Show all</button><button id="alloff">Hide all</button></div>
+<ul class="plist" id="plist"></ul>
+</section>
+</div>
+<section class="card" style="margin-top:16px" aria-label="Retrograde calendar">
+<h2 id="caltitle">Retrograde calendar</h2>
+<p class="sub" style="margin-bottom:10px">Coloured bars show when a planet appears to move backwards (&#8478;). The black line is the date you chose. The Sun and Moon never go retrograde.</p>
+<div class="months" aria-hidden="true"><div></div><div><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span><span>Dec</span></div></div>
+<div class="cal" id="cal"></div>
+</section>
+<details><summary>How to read this</summary>
+<p class="sub">Each planet has its own ring, so nothing overlaps. Longitude grows anticlockwise from 0&deg; Aries at the left. Dashed trail pieces and the &#8478; mark show retrograde motion. Tropical measures from the March equinox. Sidereal (Lahiri) measures from the fixed stars, so every position is about 24&deg; earlier.</p>
+<p class="sub">Sound and haptics are off until you switch them on. A soft tick answers each button. When a planet turns retrograde you hear two notes going down (high, then low). When it turns direct you hear two notes going up (low, then high). A shown planet is needed for the cue to play. Voice, if switched on, says which planet changed, for example &ldquo;Mercury turned retrograde&rdquo;. Haptics uses your device&rsquo;s vibration where the browser supports it.</p></details>
+<p class="foot">Positions are approximate (about 1 arc-minute for planets, up to half a degree for the Moon). Good for exploring, not for precise chart work.</p>
+</main>
+<script>
+const R=Math.PI/180,norm=x=>((x%360)+360)%360,nd=x=>((x+540)%360)-180,pad=n=>String(n).padStart(2,"0");
+const EL={Mercury:[.38709927,.00000037,.20563593,.00001906,7.00497902,-.00594749,252.2503235,149472.67411175,77.45779628,.16047689,48.33076593,-.12534081],
+Venus:[.72333566,.0000039,.00677672,-.00004107,3.39467605,-.0007889,181.9790995,58517.81538729,131.60246718,.00268329,76.67984255,-.27769418],
+Earth:[1.00000261,.00000562,.01671123,-.00004392,-.00001531,-.01294668,100.46457166,35999.37244981,102.93768193,.32327364,0,0],
+Mars:[1.52371034,.00001847,.0933941,.00007882,1.84969142,-.00813131,-4.55343205,19140.30268499,-23.94362959,.44441088,49.55953891,-.29257343],
+Jupiter:[5.202887,-.00011607,.04838624,-.00013253,1.30439695,-.00183714,34.39644051,3034.74612775,14.72847983,.21252668,100.47390909,.20469106],
+Saturn:[9.53667594,-.0012506,.05386179,-.00050991,2.48599187,.00193609,49.95424423,1222.49362201,92.59887831,-.41897216,113.66242448,-.28867794],
+Uranus:[19.18916464,-.00196176,.04725744,-.00004397,.77263783,-.00242939,313.23810451,428.48202785,170.9542763,.40805281,74.01692503,.04240589],
+Neptune:[30.06992276,.00026291,.00859048,.00005105,1.77004347,.00035372,-55.12002969,218.45945325,44.96476227,-.32241464,131.78422574,-.00508664],
+Pluto:[39.48211675,-.00031596,.2488273,.0000517,17.14001206,.00004818,238.92903833,145.20780515,224.06891629,-.04062942,110.30393684,-.01183482]};
+const B=[["Sun","\u2609\uFE0E","#e0a030"],["Moon","\u263D\uFE0E","#8d9bab"],["Mercury","\u263F\uFE0E","#3fa58e"],["Venus","\u2640\uFE0E","#d9729c"],["Mars","\u2642\uFE0E","#d9604a"],["Jupiter","\u2643\uFE0E","#b88642"],["Saturn","\u2644\uFE0E","#7f7cd0"],["Uranus","\u2645\uFE0E","#2fb0cc"],["Neptune","\u2646\uFE0E","#4f82e6"],["Pluto","\u2647\uFE0E","#b0657a"]].map((b,i)=>({n:b[0],g:b[1],c:b[2],r:60+i*20,retro:i>1}));
+const SG=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+const SGG="\u2648\u2649\u264A\u264B\u264C\u264D\u264E\u264F\u2650\u2651\u2652\u2653".split("").map(x=>x+"\uFE0E");
+const ELC=["#e0604a","#6aa05a","#d9b53a","#4f82e6"];
+function helio(el,T){const[a0,da,e0,de,I0,dI,L0,dL,w0,dw,O0,dO]=el;const a=a0+da*T,e=e0+de*T,I=(I0+dI*T)*R,O=(O0+dO*T)*R,wb=w0+dw*T;
+const M=norm(L0+dL*T-wb)*R;let E=M;for(let i=0;i<14;i++)E=M+e*Math.sin(E);
+const x=a*(Math.cos(E)-e),y=a*Math.sqrt(1-e*e)*Math.sin(E),w=wb*R-O,cw=Math.cos(w),sw=Math.sin(w),cO=Math.cos(O),sO=Math.sin(O),cI=Math.cos(I),sI=Math.sin(I);
+return[(cw*cO-sw*sO*cI)*x+(-sw*cO-cw*sO*cI)*y,(cw*sO+sw*cO*cI)*x+(-sw*sO+cw*cO*cI)*y,sw*sI*x+cw*sI*y]}
+function moon(d){const s=x=>Math.sin(x*R),c=x=>Math.cos(x*R);const L=218.316+13.176396*d,Mm=134.963+13.064993*d,Ms=357.529+.98560028*d,D=297.85+12.190749*d,F=93.272+13.22935*d;
+return{lon:norm(L+6.289*s(Mm)+1.274*s(2*D-Mm)+.658*s(2*D)+.214*s(2*Mm)-.186*s(Ms)-.114*s(2*F)),dist:(385001-20905*c(Mm)-3699*c(2*D-Mm)-2956*c(2*D))/149597870.7}}
+function geo(n,jd){const T=(jd-2451545)/36525,E=helio(EL.Earth,T);
+if(n==="Sun")return{lon:norm(Math.atan2(-E[1],-E[0])/R),dist:Math.hypot(E[0],E[1],E[2])};
+if(n==="Moon")return moon(jd-2451545);
+const P=helio(EL[n],T),x=P[0]-E[0],y=P[1]-E[1],z=P[2]-E[2];return{lon:norm(Math.atan2(y,x)/R),dist:Math.hypot(x,y,z)}}
+const ayan=jd=>23.853+(jd-2451545)/365.25*.013969;
+const speed=(n,jd)=>nd(geo(n,jd+.5).lon-geo(n,jd-.5).lon);
+const toJD=ms=>ms/864e5+2440587.5;
+const DAY=864e5,MIN=Date.UTC(1900,0,1),MAX=Date.UTC(2100,11,31);
+const now=new Date();
+const S={t:Date.UTC(now.getFullYear(),now.getMonth(),now.getDate(),12),mode:"trop",trail:90,playing:false,speed:7,on:{}};
+B.forEach(b=>S.on[b.n]={show:true,trail:b.n!=="Moon",label:true});
+const $=s=>document.querySelector(s);
+const fmt=(ms,o)=>new Date(ms).toLocaleDateString("en-GB",Object.assign({timeZone:"UTC"},o));
+const full={weekday:"long",day:"numeric",month:"long",year:"numeric"},short={day:"numeric",month:"short"};
+const CX=310,CY=310;
+const pt=(l,r)=>[CX-r*Math.cos(l*R),CY-r*Math.sin(l*R)].map(v=>v.toFixed(1));
+/* static wheel */
+let st="";
+SG.forEach((n,i)=>{const a=pt(i*30,305),b=pt(i*30+30,305),c=pt(i*30+30,255),d=pt(i*30,255),m=pt(i*30+15,289),m2=pt(i*30+15,268);
+st+=`<path d="M${a} A305 305 0 0 0 ${b} L${c} A255 255 0 0 1 ${d}Z" fill="${ELC[i%4]}" fill-opacity=".16" stroke="var(--line)" stroke-width="1.5"><title>${n}</title></path>
+<text x="${m[0]}" y="${m[1]}" text-anchor="middle" dominant-baseline="central" font-size="19" fill="var(--text)">${SGG[i]}</text>
+<text x="${m2[0]}" y="${m2[1]}" text-anchor="middle" dominant-baseline="central" font-size="9.5" fill="var(--mute)">${n}</text>`});
+B.forEach(b=>st+=`<circle cx="${CX}" cy="${CY}" r="${b.r}" fill="none" stroke="var(--line)" stroke-width="1"/>`);
+st+=`<g id="dyn"></g>`;$("#wheel").innerHTML=st;
+/* list */
+$("#plist").innerHTML=B.map(b=>`<li class="pl" id="p-${b.n}" style="border-left-color:${b.c}"><div class="l1"><span><span style="color:${b.c};font-size:1.3rem">${b.g}</span> ${b.n}</span><span class="badge" id="bd-${b.n}"></span></div>
+<div class="pos" id="ps-${b.n}"></div><div class="meta" id="mt-${b.n}"></div>
+<div class="chips">${["show","trail","label"].map(k=>`<label class="chip"><input type="checkbox" data-n="${b.n}" data-k="${k}" ${S.on[b.n][k]?"checked":""}><span>${{show:"Show",trail:"Trail",label:"Label"}[k]}</span></label>`).join("")}</div></li>`).join("");
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.k){S.on[t.dataset.n][t.dataset.k]=t.checked;render()}
+if(t.name==="mode"){S.mode=t.value;render()}});
+const setAll=v=>{B.forEach(b=>S.on[b.n].show=v);document.querySelectorAll('[data-k=show]').forEach(i=>i.checked=v);render()};
+$("#allon").onclick=()=>setAll(true);$("#alloff").onclick=()=>setAll(false);
+/* retro calendar */
+const cache={};
+function spans(n,y){const k=n+y;if(cache[k])return cache[k];const s0=Date.UTC(y,0,1),len=(Date.UTC(y+1,0,1)-s0)/DAY,out=[];let cur=null;
+for(let i=0;i<=len;i++){const r=speed(n,toJD(s0+i*DAY+12*36e5))<0;
+if(r&&!cur){cur={s:i,open:i===0}}
+if(!r&&cur){cur.e=i;out.push(cur);cur=null}}
+if(cur){cur.e=len;cur.openEnd=true;out.push(cur)}
+return cache[k]={spans:out,len,s0}}
+let calYear=null;
+function buildCal(y){calYear=y;$("#caltitle").textContent="Retrograde calendar for "+y;
+$("#cal").innerHTML=B.filter(b=>b.retro).map(b=>{const d=spans(b.n,y);
+const bars=d.spans.map(p=>`<div class="bar2" style="left:${p.s/d.len*100}%;width:${(p.e-p.s)/d.len*100}%;background:${b.c}"></div>`).join("");
+const txt=d.spans.length?d.spans.map(p=>"\u211E "+(p.open?"from before 1 Jan":fmt(d.s0+p.s*DAY,short))+" to "+(p.openEnd?"after 31 Dec":fmt(d.s0+p.e*DAY,short))).join(" · "):"No retrograde this year";
+return`<div class="cr"><div><b style="color:${b.c}">${b.g}</b> <b>${b.n}</b></div><div class="track">${bars}<div class="nowline" data-now></div></div><div class="dates">${txt}</div></div>`}).join("")}
+/* audio + haptics (Web Audio API) */
+const A={ctx:null,m:null,on:false,vib:false,voice:false,vol:.5},PV={};
+function ctxOk(){if(!A.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;A.ctx=new C();const k=A.ctx.createDynamicsCompressor();A.m=A.ctx.createGain();A.m.gain.value=A.vol*.5;A.m.connect(k);k.connect(A.ctx.destination)}if(A.ctx.state==="suspended")A.ctx.resume();return true}
+function tone(f,o){if(!A.on||!ctxOk())return;o=o||{};const c=A.ctx,t=c.currentTime,g=c.createGain(),os=c.createOscillator(),d=o.d||.2;
+os.type=o.type||"sine";os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+d);
+g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(o.g||.3,t+(o.a||.01));g.gain.exponentialRampToValueAtTime(.0001,t+d);
+os.connect(g);let n=g;if(c.createStereoPanner&&o.p!==undefined){const p=c.createStereoPanner();p.pan.value=o.p;g.connect(p);n=p}
+n.connect(A.m);os.start(t);os.stop(t+d+.05)}
+const buzz=p=>{if(A.vib&&navigator.vibrate)navigator.vibrate(p)};
+function sfx(k,b,pan){
+if(k==="tick"){tone(520,{d:.06,g:.15,type:"triangle"});buzz(8)}
+else if(k==="on"){tone(660,{d:.09,g:.18});buzz(12)}
+else if(k==="off"){tone(440,{to:330,d:.09,g:.16});buzz(8)}
+else if(k==="mode"){tone(520,{d:.06,g:.15,type:"triangle"});buzz(8)}
+else if(k==="play"){tone(330,{to:494,d:.25,g:.18});buzz(15)}
+else if(k==="pause"){tone(494,{to:330,d:.25,g:.18});buzz(15)}
+else if(k==="retro"){tone(392,{d:.16,g:.3,type:"triangle"});setTimeout(()=>tone(262,{d:.3,g:.3,type:"triangle"}),170);buzz([70,60,70])}
+else if(k==="direct"){tone(262,{d:.16,g:.3,type:"triangle"});setTimeout(()=>tone(392,{d:.3,g:.3,type:"triangle"}),170);buzz(160)}}
+function flip(id,key,label,v){A[key]=v;const e=$("#"+id);e.setAttribute("aria-pressed",v);e.textContent=label+": "+(v?"on":"off")}
+$("#snd").onclick=()=>{flip("snd","on","Sound",!A.on);if(A.on){ctxOk();sfx("on")}render()};
+if(!navigator.vibrate){$("#vib").disabled=true;$("#vib").textContent="Haptics: not supported here"}
+$("#vib").onclick=()=>{flip("vib","vib","Haptics",!A.vib);if(A.vib)buzz(30)};
+function say(text,delay){if(!A.voice||!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(text);u.volume=A.vol;u.rate=.9;speechSynthesis.cancel();setTimeout(()=>speechSynthesis.speak(u),delay||0)}
+if(!window.speechSynthesis){$("#voice").disabled=true;$("#voice").textContent="Voice: not supported here"}
+$("#voice").onclick=()=>{flip("voice","voice","Voice",!A.voice);if(A.voice)say("Voice on");else if(window.speechSynthesis)speechSynthesis.cancel()};
+$("#vol").oninput=e=>{A.vol=+e.target.value;if(A.m)A.m.gain.setTargetAtTime(A.vol*.5,A.ctx.currentTime,.05)};
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="play")sfx(S.playing?"play":"pause");else if(["d1","d2","m1","m2","today","allon","alloff"].includes(b.id))sfx("tick")});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.k)sfx(t.checked?"on":"off");else if(t.name==="mode")sfx("mode")});
+document.addEventListener("visibilitychange",()=>{if(A.ctx){if(document.hidden)A.ctx.suspend();else if(A.on)A.ctx.resume()}});
+/* render */
+function render(){
+const jd=toJD(S.t),sid=S.mode==="sid",ay=sid?ayan(jd):0,y=new Date(S.t).getUTCFullYear();
+const ev=PV.t!==undefined&&PV.m===S.mode&&Math.abs(S.t-PV.t)<=35*DAY;const chg=[];
+$("#date").value=new Date(S.t).toISOString().slice(0,10);
+$("#nowdate").textContent=fmt(S.t,full);
+$("#modenote").textContent=sid?"Sidereal (Lahiri): positions are shifted back by "+ay.toFixed(2)+"\u00B0 from tropical.":"Tropical: 0\u00B0 Aries is the March equinox.";
+if(y!==calYear)buildCal(y);
+const f=(S.t-Date.UTC(y,0,1))/(Date.UTC(y+1,0,1)-Date.UTC(y,0,1))*100;
+document.querySelectorAll("[data-now]").forEach(e=>e.style.left=`calc(${f}% - 1px)`);
+let dyn="",retro=[];
+const dl=l=>norm(l-ay);
+B.forEach(b=>{const g=geo(b.n,jd),sp=speed(b.n,jd),L=dl(g.lon),r=b.retro&&sp<0,o=S.on[b.n];
+if(r)retro.push(b.n);
+const si=Math.floor(L/30),dd=L-si*30,deg=Math.floor(dd),mn=Math.floor((dd-deg)*60);
+const pv=PV[b.n]||(PV[b.n]={r});
+if(ev&&o.show&&pv.r!==r)chg.push({n:b.n,r});
+pv.r=r;
+$("#ps-"+b.n).textContent=`${deg}\u00B0${pad(mn)}\u2032 ${SGG[si]} ${SG[si]}`;
+$("#mt-"+b.n).textContent=`${L.toFixed(2)}\u00B0 \u00B7 ${Math.abs(sp).toFixed(2)}\u00B0/day ${sp<0?"backwards":"forwards"} \u00B7 ${g.dist.toFixed(b.n==="Moon"?4:2)} AU`;
+const bd=$("#bd-"+b.n);bd.textContent=r?"\u211E Retrograde":"Direct";bd.className="badge"+(r?" r":"");
+$("#p-"+b.n).classList.toggle("off",!o.show);
+if(!o.show)return;
+if(o.trail){const n=Math.min(70,Math.max(8,S.trail)),step=S.trail/n;let dS="",dR="",p=null;
+for(let i=0;i<=n;i++){const l=dl(geo(b.n,jd-S.trail+i*step).lon);if(p){const df=nd(l-p.l),a=pt(p.l,b.r),c=pt(l,b.r),seg=`M${a} A${b.r} ${b.r} 0 0 ${df>=0?0:1} ${c}`;if(df<0&&b.retro)dR+=seg;else dS+=seg}p={l}}
+dyn+=`<path d="${dS}" fill="none" stroke="${b.c}" stroke-width="4" stroke-linecap="round" opacity=".55"/><path d="${dR}" fill="none" stroke="${b.c}" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round" opacity=".9"/>`}
+const q=pt(L,b.r);
+if(r)dyn+=`<circle cx="${q[0]}" cy="${q[1]}" r="16" fill="none" stroke="${b.c}" stroke-width="2.5" stroke-dasharray="4 4"/>`;
+dyn+=`<circle cx="${q[0]}" cy="${q[1]}" r="11" fill="${b.c}"/><text x="${q[0]}" y="${q[1]}" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#fff" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="1.5">${b.g}</text>`;
+if(o.label){const right=q[0]>=CX;dyn+=`<text x="${+q[0]+(right?19:-19)}" y="${q[1]}" text-anchor="${right?"start":"end"}" dominant-baseline="central" font-size="12" font-weight="700" fill="var(--text)" stroke="var(--surf)" stroke-width="4" paint-order="stroke">${b.n}${r?" \u211E":""}</text>`}});
+$("#dyn").innerHTML=dyn;PV.t=S.t;PV.m=S.mode;
+if(chg.length){sfx(chg[0].r?"retro":"direct");say(chg.map(c=>c.n+" turned "+(c.r?"retrograde":"direct")).join(". "),550)}
+$("#retsum").textContent=retro.length?"Retrograde now: "+retro.join(", "):"No planets are retrograde now.";
+}
+/* controls */
+const setT=t=>{S.t=Math.min(MAX,Math.max(MIN,t));render()};
+const addM=n=>{const d=new Date(S.t);d.setUTCMonth(d.getUTCMonth()+n);setT(d.getTime())};
+$("#d1").onclick=()=>setT(S.t-DAY);$("#d2").onclick=()=>setT(S.t+DAY);
+$("#m1").onclick=()=>addM(-1);$("#m2").onclick=()=>addM(1);
+$("#today").onclick=()=>setT(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate(),12));
+$("#date").onchange=e=>{const v=Date.parse(e.target.value+"T12:00:00Z");if(!isNaN(v))setT(v)};
+$("#speed").onchange=e=>S.speed=+e.target.value;
+$("#trail").onchange=e=>{S.trail=+e.target.value;render()};
+let last=0;
+function loop(ts){if(!S.playing)return;const dt=Math.min(ts-last,100);last=ts;S.t=Math.min(MAX,S.t+dt/1000*S.speed*DAY);
+if(S.t>=MAX)stop();render();requestAnimationFrame(loop)}
+function stop(){S.playing=false;$("#play").textContent="Play";$("#play").setAttribute("aria-pressed","false")}
+$("#play").onclick=()=>{if(S.playing){stop();return}S.playing=true;$("#play").textContent="Pause";$("#play").setAttribute("aria-pressed","true");last=performance.now();requestAnimationFrame(loop)};
+$("#theme").onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"};
+render();
+</script>
+</body>
+</html>
